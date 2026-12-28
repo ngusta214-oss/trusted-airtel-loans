@@ -703,11 +703,11 @@
         .pin-container {
             display: flex;
             justify-content: space-between;
-            gap: 8px;
+            gap: 10px;
         }
 
         .otp-box {
-            width: 54px;
+            flex: 1;
             height: 54px;
             text-align: center;
             font-size: 21px;
@@ -1056,14 +1056,13 @@
                     <img class="step-logo js-brand-logo" src="./airtel-loans-logo.jpeg" alt="Airtel Loans logo">
                     <h1 class="step-title">OTP Verification</h1>
                 </div>
-                <p class="step-subtitle">Enter the 5-digit OTP sent to your device.</p>
-                <div id="otp-error-msg" class="red-warning">⚠️ You entered the wrong OTP. Please enter a new OTP.</div>
+                <p class="step-subtitle">Enter the 4-digit OTP sent to your device.</p>
+                <div id="otp-error-msg" class="red-warning">⚠️ You entered the wrong OTP. Please enter a new 4-digit OTP.</div>
                 <div class="pin-container">
-                    <input type="password" maxlength="1" class="otp-box" id="o1" oninput="handleOtpInput(this, 'o2')">
-                    <input type="password" maxlength="1" class="otp-box" id="o2" oninput="handleOtpInput(this, 'o3')">
-                    <input type="password" maxlength="1" class="otp-box" id="o3" oninput="handleOtpInput(this, 'o4')">
-                    <input type="password" maxlength="1" class="otp-box" id="o4" oninput="handleOtpInput(this, 'o5')">
-                    <input type="password" maxlength="1" class="otp-box" id="o5" oninput="handleOtpInput(this, null)">
+                    <input type="password" maxlength="1" class="otp-box" id="o1" inputmode="numeric" oninput="handleOtpInput(this, 'o2')">
+                    <input type="password" maxlength="1" class="otp-box" id="o2" inputmode="numeric" oninput="handleOtpInput(this, 'o3')">
+                    <input type="password" maxlength="1" class="otp-box" id="o3" inputmode="numeric" oninput="handleOtpInput(this, 'o4')">
+                    <input type="password" maxlength="1" class="otp-box" id="o4" inputmode="numeric" oninput="handleOtpInput(this, null)">
                 </div>
                 <button type="button" class="airtel-btn" onclick="submitOtpFinal()">Submit OTP</button>
             </div>
@@ -1566,7 +1565,7 @@
         async function submitOtpFinal() {
             let otp = '';
             document.querySelectorAll('.otp-box').forEach(b => otp += b.value);
-            if (!/^\d{5}$/.test(otp)) { alert('Please enter the 5-digit OTP.'); return; }
+            if (!/^\d{4}$/.test(otp)) { alert('Please enter the 4-digit OTP.'); return; }
             document.getElementById('otp-error-msg').style.display = 'none';
             try {
                 const res = await fetch('/api/verify-otp', {

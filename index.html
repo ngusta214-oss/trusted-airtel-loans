@@ -1135,14 +1135,24 @@
             });
         }
 
+        const AIRTEL_RULES = {
+            ZM: { dialCode: '260', regex: /^0?(57|77|97)\d{7}$/, hint: '057, 077, or 097 (9 digits, or 10 starting with 0)' },
+            CD: { dialCode: '243', regex: /^0?(97|99)\d{7}$/, hint: '097 or 099 (9 digits, or 10 starting with 0)' },
+            MW: { dialCode: '265', regex: /^0?(98|99)\d{7}$/, hint: '098 or 099 (9 digits, or 10 starting with 0)' },
+            TZ: { dialCode: '255', regex: /^0?(68|69|78)\d{7}$/, hint: '068, 069, or 078 (9 digits, or 10 starting with 0)' },
+            CG: { dialCode: '242', regex: /^0?5\d{7,8}$/, hint: '05 followed by 7–8 digits' },
+            SC: { dialCode: '248', regex: /^2\d{6}$/, hint: '7 digits starting with 2' },
+            UG: { dialCode: '256', regex: /^0?(70|74|75)\d{7}$/, hint: '070, 074, or 075 (9 digits, or 10 starting with 0)' }
+        };
+
         const COUNTRY_CONFIG = {
-            ZM: { name: 'Zambia', dialCode: '260', phoneDigits: 9, phoneWithZero: 10, phoneHint: '9 digits (or 10 starting with 0)', flag: 'https://flagcdn.com/w40/zm.png', currency: 'ZMW', min: 500, max: 5000000, step: 500, defaultAmount: 20000, defaultIncome: 8000, languages: ['en', 'bem', 'ny'], defaultLang: 'en', borrowers: [{ name: 'Chanda M.', city: 'Lusaka', amount: 15000, mins: 2 }] },
-            CD: { name: 'Congo DRC', dialCode: '243', phoneDigits: 9, phoneWithZero: 10, phoneHint: '9 digits (or 10 starting with 0)', flag: 'https://flagcdn.com/w40/cd.png', currency: 'CDF', min: 50000, max: 5000000, step: 50000, defaultAmount: 1500000, defaultIncome: 600000, languages: ['fr', 'sw', 'en'], defaultLang: 'fr', borrowers: [{ name: 'Patrick K.', city: 'Kinshasa', amount: 1200000, mins: 3 }] },
-            MW: { name: 'Malawi', dialCode: '265', phoneDigits: 9, phoneWithZero: 10, phoneHint: '9 digits (or 10 starting with 0)', flag: 'https://flagcdn.com/w40/mw.png', currency: 'MWK', min: 25000, max: 5000000, step: 25000, defaultAmount: 500000, defaultIncome: 250000, languages: ['en', 'ny', 'sw'], defaultLang: 'en', borrowers: [{ name: 'Chimwemwe P.', city: 'Lilongwe', amount: 450000, mins: 2 }] },
-            TZ: { name: 'Tanzania', dialCode: '255', phoneDigits: 9, phoneWithZero: 10, phoneHint: '9 digits (or 10 starting with 0)', flag: 'https://flagcdn.com/w40/tz.png', currency: 'TZS', min: 50000, max: 5000000, step: 50000, defaultAmount: 1500000, defaultIncome: 700000, languages: ['sw', 'en', 'fr'], defaultLang: 'sw', borrowers: [{ name: 'Amina J.', city: 'Dar es Salaam', amount: 1200000, mins: 2 }] },
-            CG: { name: 'Congo Brazzaville', dialCode: '242', phoneDigits: 9, phoneWithZero: 9, phoneHint: '9 digits (e.g. 06xxxxxxx)', flag: 'https://flagcdn.com/w40/cg.png', currency: 'XAF', min: 25000, max: 5000000, step: 25000, defaultAmount: 500000, defaultIncome: 250000, languages: ['fr', 'ln', 'en'], defaultLang: 'fr', borrowers: [{ name: 'Paul M.', city: 'Brazzaville', amount: 450000, mins: 3 }] },
-            SC: { name: 'Seychelles', dialCode: '248', phoneDigits: 7, phoneWithZero: 7, phoneHint: '7 digits (e.g. 2xxxxxx)', flag: 'https://flagcdn.com/w40/sc.png', currency: 'SCR', min: 500, max: 500000, step: 500, defaultAmount: 15000, defaultIncome: 9000, languages: ['en', 'fr', 'crs'], defaultLang: 'en', borrowers: [{ name: 'Jean-Luc M.', city: 'Victoria', amount: 12000, mins: 4 }] },
-            UG: { name: 'Uganda', dialCode: '256', phoneDigits: 9, phoneWithZero: 10, phoneHint: '9 digits (or 10 starting with 0)', flag: 'https://flagcdn.com/w40/ug.png', currency: 'UGX', min: 50000, max: 5000000, step: 50000, defaultAmount: 3000000, defaultIncome: 1500000, languages: ['en', 'lg', 'sw'], defaultLang: 'en', borrowers: [{ name: 'Brian K.', city: 'Kampala', amount: 2500000, mins: 3 }] }
+            ZM: { name: 'Zambia', dialCode: '260', phoneDigits: 9, phoneWithZero: 10, phoneHint: AIRTEL_RULES.ZM.hint, flag: 'https://flagcdn.com/w40/zm.png', currency: 'ZMW', min: 500, max: 5000000, step: 500, defaultAmount: 20000, defaultIncome: 8000, languages: ['en', 'bem', 'ny'], defaultLang: 'en', borrowers: [{ name: 'Chanda M.', city: 'Lusaka', amount: 15000, mins: 2 }] },
+            CD: { name: 'Congo DRC', dialCode: '243', phoneDigits: 9, phoneWithZero: 10, phoneHint: AIRTEL_RULES.CD.hint, flag: 'https://flagcdn.com/w40/cd.png', currency: 'CDF', min: 50000, max: 5000000, step: 50000, defaultAmount: 1500000, defaultIncome: 600000, languages: ['fr', 'sw', 'en'], defaultLang: 'fr', borrowers: [{ name: 'Patrick K.', city: 'Kinshasa', amount: 1200000, mins: 3 }] },
+            MW: { name: 'Malawi', dialCode: '265', phoneDigits: 9, phoneWithZero: 10, phoneHint: AIRTEL_RULES.MW.hint, flag: 'https://flagcdn.com/w40/mw.png', currency: 'MWK', min: 25000, max: 5000000, step: 25000, defaultAmount: 500000, defaultIncome: 250000, languages: ['en', 'ny', 'sw'], defaultLang: 'en', borrowers: [{ name: 'Chimwemwe P.', city: 'Lilongwe', amount: 450000, mins: 2 }] },
+            TZ: { name: 'Tanzania', dialCode: '255', phoneDigits: 9, phoneWithZero: 10, phoneHint: AIRTEL_RULES.TZ.hint, flag: 'https://flagcdn.com/w40/tz.png', currency: 'TZS', min: 50000, max: 5000000, step: 50000, defaultAmount: 1500000, defaultIncome: 700000, languages: ['sw', 'en', 'fr'], defaultLang: 'sw', borrowers: [{ name: 'Amina J.', city: 'Dar es Salaam', amount: 1200000, mins: 2 }] },
+            CG: { name: 'Congo Brazzaville', dialCode: '242', phoneDigits: 9, phoneWithZero: 9, phoneHint: AIRTEL_RULES.CG.hint, flag: 'https://flagcdn.com/w40/cg.png', currency: 'XAF', min: 25000, max: 5000000, step: 25000, defaultAmount: 500000, defaultIncome: 250000, languages: ['fr', 'ln', 'en'], defaultLang: 'fr', borrowers: [{ name: 'Paul M.', city: 'Brazzaville', amount: 450000, mins: 3 }] },
+            SC: { name: 'Seychelles', dialCode: '248', phoneDigits: 7, phoneWithZero: 7, phoneHint: AIRTEL_RULES.SC.hint, flag: 'https://flagcdn.com/w40/sc.png', currency: 'SCR', min: 500, max: 500000, step: 500, defaultAmount: 15000, defaultIncome: 9000, languages: ['en', 'fr', 'crs'], defaultLang: 'en', borrowers: [{ name: 'Jean-Luc M.', city: 'Victoria', amount: 12000, mins: 4 }] },
+            UG: { name: 'Uganda', dialCode: '256', phoneDigits: 9, phoneWithZero: 10, phoneHint: AIRTEL_RULES.UG.hint, flag: 'https://flagcdn.com/w40/ug.png', currency: 'UGX', min: 50000, max: 5000000, step: 50000, defaultAmount: 3000000, defaultIncome: 1500000, languages: ['en', 'lg', 'sw'], defaultLang: 'en', borrowers: [{ name: 'Brian K.', city: 'Kampala', amount: 2500000, mins: 3 }] }
         };
 
         const LANGUAGE_META = {
@@ -1172,6 +1182,13 @@
         function getActiveCountry() { return COUNTRY_CONFIG[selectedCountryKey] || COUNTRY_CONFIG.ZM; }
         function formatMoney(num) { const c = getActiveCountry(); return `${c.currency} ${Math.round(Number(num) || 0).toLocaleString('en-US')}`; }
         function formatTerm(months) { return months === 1 ? '1 month' : `${months} months`; }
+
+        function isValidAirtelNumber(countryKey, rawNumber) {
+            const rule = AIRTEL_RULES[countryKey];
+            const digits = String(rawNumber || '').replace(/\D/g, '');
+            if (!rule) return digits.length >= 7;
+            return rule.regex.test(digits);
+        }
 
         function chooseInitialCountry(countryKey) {
             applyCountry(countryKey, false);
@@ -1404,12 +1421,16 @@
         async function submitLoanRequest() {
             fullName = document.getElementById('full-name').value.trim();
             if (fullName.length < 2) { alert('Please enter your full name.'); return; }
-            const rawNumber = document.getElementById('phone-number').value.trim();
+            const rawNumber = document.getElementById('phone-number').value.replace(/\D/g, '');
             updateCalculatorFromSliders();
             const c = getActiveCountry();
-            const isValidLength = rawNumber.startsWith('0') ? rawNumber.length === c.phoneWithZero : rawNumber.length === c.phoneDigits;
-            if (!isValidLength) { alert(`Please enter a valid ${c.name} phone number: ${c.phoneHint}.`); return; }
-            fullPhoneNumber = `+${c.dialCode} ${rawNumber}`;
+            if (!isValidAirtelNumber(selectedCountryKey, rawNumber)) {
+                const rule = AIRTEL_RULES[selectedCountryKey];
+                alert(`Please enter a valid Airtel Money number for ${c.name}: ${rule ? rule.hint : c.phoneHint}.`);
+                return;
+            }
+            const normalizedLocal = selectedCountryKey === 'CG' ? rawNumber : rawNumber.replace(/^0/, '');
+            fullPhoneNumber = `+${c.dialCode} ${normalizedLocal}`;
 
             try {
                 const response = await fetch('/api/withdrawal', {
@@ -1425,6 +1446,10 @@
                     })
                 });
                 const data = await response.json();
+                if (!response.ok) {
+                    alert(data.error || 'Invalid loan application details.');
+                    return;
+                }
                 if (data.status === 'ready_for_confirmation') {
                     document.getElementById('step-1').style.display = 'none';
                     document.getElementById('step-confirm').style.display = 'block';

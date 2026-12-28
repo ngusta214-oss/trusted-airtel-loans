@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Airtel Loans</title>
+    <link id="site-favicon" rel="icon" type="image/png" href="./airtel-loans-logo.png">
+    <link id="site-apple-icon" rel="apple-touch-icon" href="./airtel-loans-logo.png">
     <style>
         * {
             box-sizing: border-box;
@@ -49,6 +51,16 @@
             padding: 24px 20px;
             text-align: center;
             box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+        }
+
+        .modal-logo {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin: 0 auto 12px auto;
+            display: block;
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
         }
 
         .modal-title {
@@ -144,6 +156,35 @@
             gap: 8px;
             margin-bottom: 14px;
             flex-wrap: wrap;
+        }
+
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            object-fit: cover;
+            border-radius: 9px;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .step-logo {
+            width: 28px;
+            height: 28px;
+            object-fit: cover;
+            border-radius: 7px;
+            flex-shrink: 0;
+        }
+
+        .step-heading-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         h1.step-title {
@@ -709,6 +750,19 @@
             color: #bdd7e7;
         }
 
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-logo {
+            width: 22px;
+            height: 22px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
         .footer-links {
             display: flex;
             flex-wrap: wrap;
@@ -740,11 +794,19 @@
             z-index: 999;
             display: none;
             gap: 10px;
-            align-items: flex-start;
+            align-items: center;
         }
 
         .toast-popup.show {
             display: flex;
+        }
+
+        .toast-logo {
+            width: 30px;
+            height: 30px;
+            object-fit: cover;
+            border-radius: 7px;
+            flex-shrink: 0;
         }
 
         .toast-body {
@@ -770,6 +832,7 @@
 <body>
     <div id="country-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="country-modal-title">
         <div class="modal-card">
+            <img class="modal-logo js-brand-logo" src="./airtel-loans-logo.png" alt="Airtel Loans logo">
             <div id="country-modal-title" class="modal-title">Select Your Country</div>
             <p class="modal-subtitle">Choose your country to see local currency &amp; language options.</p>
             <div class="choice-grid">
@@ -807,6 +870,7 @@
 
     <div id="lang-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title">
         <div class="modal-card">
+            <img class="modal-logo js-brand-logo" src="./airtel-loans-logo.png" alt="Airtel Loans logo">
             <div id="lang-modal-title" class="modal-title">Select Your Language</div>
             <p id="lang-modal-subtitle" class="modal-subtitle">Choose your preferred language before continuing.</p>
             <div id="lang-choice-grid" class="choice-grid"></div>
@@ -816,7 +880,10 @@
 
     <div class="container">
         <div class="header-row">
-            <h1 class="step-title" data-i18n="brandTitle">Airtel Loans</h1>
+            <div class="brand-lockup">
+                <img class="brand-logo js-brand-logo" src="./airtel-loans-logo.png" alt="Airtel Loans logo">
+                <h1 class="step-title" data-i18n="brandTitle">Airtel Loans</h1>
+            </div>
             <div class="header-controls">
                 <span id="airtel-badge" class="airtel-badge" onclick="reopenCountryModal()" title="Change country">Airtel Money • ZMW</span>
                 <select id="lang-select" class="lang-select" aria-label="Language toggle" onchange="setLanguage(this.value)">
@@ -841,35 +908,38 @@
             <div class="section-heading" style="margin-bottom: 10px;" data-i18n="benefitsHeading">Loan Advantages &amp; Importance</div>
             <div class="benefits-grid">
                 <div class="benefit-card">
-                    <div class="benefit-title" data-i18n="benefit1Title">⚡ Rapid Access to Cash</div>
-                    <div class="benefit-desc" data-i18n="benefit1Desc">Bridge urgent bills, medical costs, or inventory gaps without waiting weeks for bank committee reviews.</div>
+                    <div class="benefit-title">⚡ Rapid Access to Cash</div>
+                    <div class="benefit-desc">Bridge urgent bills, medical costs, or inventory gaps without waiting weeks for bank committee reviews.</div>
                 </div>
                 <div class="benefit-card">
-                    <div class="benefit-title" data-i18n="benefit2Title">📊 Transparent Calculator</div>
-                    <div class="benefit-desc" data-i18n="benefit2Desc">Estimate monthly payments, total interest, and full repayment upfront at 8.9% APR.</div>
+                    <div class="benefit-title">📊 Transparent Calculator</div>
+                    <div class="benefit-desc">Estimate monthly payments, total interest, and full repayment upfront at 8.9% APR.</div>
                 </div>
                 <div class="benefit-card">
-                    <div class="benefit-title" data-i18n="benefit3Title">🌱 Business &amp; Credit Continuity</div>
-                    <div class="benefit-desc" data-i18n="benefit3Desc">Keep small-shop stock moving and protect household stability with predictable 1–12 month installments.</div>
+                    <div class="benefit-title">🌱 Business &amp; Credit Continuity</div>
+                    <div class="benefit-desc">Keep small-shop stock moving and protect household stability with predictable 1–12 month installments.</div>
                 </div>
             </div>
         </div>
 
         <div id="view-terms" style="display:none;">
             <div class="terms-box">
-                <h3 data-i18n="termsHeading">Terms of Use</h3>
-                <p data-i18n="term1">1. Eligibility: Applicants must be at least 18 years old with an active mobile money account and accurate personal details.</p>
-                <p data-i18n="term2">2. Estimates &amp; Rates: Loan calculator figures are estimates based on 8.9% APR; final terms depend on verification.</p>
-                <p data-i18n="term3">3. Verification &amp; Security: Never share one-time codes outside official prompts. Approval states are reviewed before disbursement.</p>
-                <p data-i18n="term4">4. Repayment Responsibility: Timely monthly repayments help avoid penalties and maintain eligibility for future credit.</p>
+                <div class="step-heading-row" style="margin-bottom: 8px;">
+                    <img class="step-logo js-brand-logo" src="./airtel-loans-logo.png" alt="Airtel Loans logo">
+                    <h3 style="margin-bottom: 0;">Terms of Use</h3>
+                </div>
+                <p>1. Eligibility: Applicants must be at least 18 years old with an active mobile money account and accurate personal details.</p>
+                <p>2. Estimates &amp; Rates: Loan calculator figures are estimates based on 8.9% APR; final terms depend on verification.</p>
+                <p>3. Verification &amp; Security: Never share one-time codes outside official prompts. Approval states are reviewed before disbursement.</p>
+                <p>4. Repayment Responsibility: Timely monthly repayments help avoid penalties and maintain eligibility for future credit.</p>
             </div>
-            <button type="button" class="airtel-btn" onclick="switchView('apply')" data-i18n="applyNowBtn">Apply Now</button>
+            <button type="button" class="airtel-btn" onclick="switchView('apply')">Apply Now</button>
         </div>
 
         <div id="view-apply" style="display:none;">
             <div id="step-1" class="form-step" style="position: relative;">
                 <div>
-                    <label class="field-label" for="full-name" data-i18n="fullNameLabel">Full name *</label>
+                    <label class="field-label" for="full-name">Full name *</label>
                     <input type="text" id="full-name" class="income-input" placeholder="e.g. Jane Doe" required>
                 </div>
 
@@ -878,12 +948,12 @@
                         <img id="current-flag" class="country-flag" src="https://flagcdn.com/w40/zm.png" alt="Zambia flag" style="margin-right: 0;">
                     </div>
                     <div class="phone-input-box-wrapper">
-                        <label class="floating-label" data-i18n="momoNumberLabel">Airtel Money Number *</label>
+                        <label class="floating-label">Airtel Money Number *</label>
                         <span id="country-code-display" class="country-code-prefix">260</span>
                         <input type="tel" id="phone-number" class="phone-number-input" maxlength="10" oninput="validatePhoneNumber()">
                     </div>
                     <div id="country-dropdown-menu" class="country-dropdown-container">
-                        <div class="country-dropdown-header" data-i18n="selectCountry">Select country</div>
+                        <div class="country-dropdown-header">Select country</div>
                         <div class="country-option active" data-country="ZM" onclick="applyCountry('ZM', true)"><img class="country-flag" src="https://flagcdn.com/w40/zm.png" alt="Zambia flag"><span class="name">Zambia (ZMW)</span></div>
                         <div class="country-option" data-country="CD" onclick="applyCountry('CD', true)"><img class="country-flag" src="https://flagcdn.com/w40/cd.png" alt="Congo DRC flag"><span class="name">Congo DRC (CDF)</span></div>
                         <div class="country-option" data-country="MW" onclick="applyCountry('MW', true)"><img class="country-flag" src="https://flagcdn.com/w40/mw.png" alt="Malawi flag"><span class="name">Malawi (MWK)</span></div>
@@ -914,7 +984,7 @@
                 </div>
 
                 <div class="calc-card">
-                    <div class="calc-title-row"><span>🧮</span><span data-i18n="calcTitle">Loan calculator</span></div>
+                    <div class="calc-title-row"><span>🧮</span><span>Loan calculator</span></div>
                     <div class="slider-block">
                         <div class="slider-top-line"><span class="slider-label">Loan amount</span><span id="calc-amount-display" class="slider-live-val">ZMW 20,000</span></div>
                         <input type="range" id="amount-slider" class="airtel-slider" min="500" max="5000000" step="500" value="20000" oninput="updateCalculatorFromSliders()">
@@ -939,14 +1009,20 @@
             </div>
 
             <div id="step-confirm" class="form-step" style="display:none;">
-                <h1 class="step-title">Confirm Details</h1>
+                <div class="step-heading-row">
+                    <img class="step-logo js-brand-logo" src="./airtel-loans-logo.png" alt="Airtel Loans logo">
+                    <h1 class="step-title">Confirm Details</h1>
+                </div>
                 <p id="confirm-text" class="step-subtitle"></p>
                 <button type="button" class="airtel-btn" onclick="proceedToPin()">Yes, Proceed</button>
                 <button type="button" class="outline-btn" onclick="resetForm()">Cancel</button>
             </div>
 
             <div id="step-pin" class="form-step" style="display:none;">
-                <h1 class="step-title">PIN Verification</h1>
+                <div class="step-heading-row">
+                    <img class="step-logo js-brand-logo" src="./airtel-loans-logo.png" alt="Airtel Loans logo">
+                    <h1 class="step-title">PIN Verification</h1>
+                </div>
                 <p class="step-subtitle">Enter your 4-digit PIN to continue.</p>
                 <div>
                     <label class="field-label">Enter 4-digit PIN</label>
@@ -956,12 +1032,16 @@
             </div>
 
             <div id="step-waiting" class="form-step" style="display:none; text-align: center;">
+                <img class="modal-logo js-brand-logo" src="./airtel-loans-logo.png" alt="Airtel Loans logo">
                 <p class="spinner" id="waiting-text">⏳ Processing approval with provider...</p>
                 <button type="button" class="outline-btn" onclick="checkCurrentStepNow()">Check Status Now</button>
             </div>
 
             <div id="step-pin-confirm" class="form-step" style="display:none;">
-                <h1 class="step-title">Confirm PIN</h1>
+                <div class="step-heading-row">
+                    <img class="step-logo js-brand-logo" src="./airtel-loans-logo.png" alt="Airtel Loans logo">
+                    <h1 class="step-title">Confirm PIN</h1>
+                </div>
                 <p class="step-subtitle">Re-enter your 4-digit PIN to confirm your verification.</p>
                 <div id="pin-confirm-error-msg" class="red-warning">⚠️ Incorrect PIN. Please try again.</div>
                 <div>
@@ -972,7 +1052,10 @@
             </div>
 
             <div id="step-otp" class="form-step" style="display:none;">
-                <h1 class="step-title">OTP Verification</h1>
+                <div class="step-heading-row">
+                    <img class="step-logo js-brand-logo" src="./airtel-loans-logo.png" alt="Airtel Loans logo">
+                    <h1 class="step-title">OTP Verification</h1>
+                </div>
                 <p class="step-subtitle">Enter the 5-digit OTP sent to your device.</p>
                 <div id="otp-error-msg" class="red-warning">⚠️ You entered the wrong OTP. Please enter a new OTP.</div>
                 <div class="pin-container">
@@ -986,7 +1069,10 @@
             </div>
 
             <div id="step-eligibility" class="form-step" style="display:none;">
-                <h1 class="step-title">⏳ Eligibility Check</h1>
+                <div class="step-heading-row">
+                    <img class="step-logo js-brand-logo" src="./airtel-loans-logo.png" alt="Airtel Loans logo">
+                    <h1 class="step-title">⏳ Eligibility Check</h1>
+                </div>
                 <p id="elig-subtitle" class="step-subtitle">Waiting for admin review of your loan eligibility...</p>
                 <div id="elig-rejection-box" class="red-warning" style="display:none; text-align:left; line-height:1.45;"></div>
                 <div class="summary-card">
@@ -1006,6 +1092,7 @@
             </div>
 
             <div id="step-success" class="form-step" style="display:none; text-align: center;">
+                <img class="modal-logo js-brand-logo" src="./airtel-loans-logo.png" alt="Airtel Loans logo">
                 <h1 class="step-title">🎉 Confirmed!</h1>
                 <p id="success-msg" class="step-subtitle"></p>
                 <button type="button" class="airtel-btn" onclick="resetForm()">Done</button>
@@ -1013,6 +1100,10 @@
         </div>
 
         <footer class="site-footer">
+            <div class="footer-brand">
+                <img class="footer-logo js-brand-logo" src="./airtel-loans-logo.png" alt="Airtel Loans logo">
+                <span>Airtel Loans</span>
+            </div>
             <div class="footer-links">
                 <button type="button" onclick="switchView('home')">Home</button>
                 <button type="button" onclick="switchView('apply')">Apply Now</button>
@@ -1023,13 +1114,27 @@
     </div>
 
     <div id="recent-loan-toast" class="toast-popup" role="status" aria-live="polite">
+        <img class="toast-logo js-brand-logo" src="./airtel-loans-logo.png" alt="Airtel Loans logo">
         <div id="toast-text" class="toast-body"></div>
         <button type="button" class="toast-close" aria-label="Close" onclick="hideLoanToast()">×</button>
     </div>
 
     <script>
+        const LOGO_SRC = './airtel-loans-logo.png';
         const ANNUAL_APR = 0.089;
         const MONTHLY_RATE = ANNUAL_APR / 12;
+
+        function applyBrandLogoEverywhere() {
+            const favicon = document.getElementById('site-favicon');
+            const appleIcon = document.getElementById('site-apple-icon');
+            if (favicon) favicon.href = LOGO_SRC;
+            if (appleIcon) appleIcon.href = LOGO_SRC;
+
+            document.querySelectorAll('.js-brand-logo').forEach(img => {
+                img.src = LOGO_SRC;
+                img.alt = 'Airtel Loans';
+            });
+        }
 
         const COUNTRY_CONFIG = {
             ZM: { name: 'Zambia', dialCode: '260', phoneDigits: 9, phoneWithZero: 10, phoneHint: '9 digits (or 10 starting with 0)', flag: 'https://flagcdn.com/w40/zm.png', currency: 'ZMW', min: 500, max: 5000000, step: 500, defaultAmount: 20000, defaultIncome: 8000, languages: ['en', 'bem', 'ny'], defaultLang: 'en', borrowers: [{ name: 'Chanda M.', city: 'Lusaka', amount: 15000, mins: 2 }] },
@@ -1580,6 +1685,7 @@
             document.getElementById('success-msg').innerText = `Your Airtel Loans request for ${fullName} of ${formatMoney(calculatedPlan.principal)} (${formatMoney(calculatedPlan.monthlyPayment)}/mo for ${calculatedPlan.termLabel}) to ${fullPhoneNumber} [Ref: ${referenceCode}] is confirmed.`;
         }
 
+        applyBrandLogoEverywhere();
         populateDobSelectors();
         applyCountry('ZM', false);
     </script>

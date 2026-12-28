@@ -11,6 +11,22 @@ const BOT_TOKEN = (process.env.BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || ''
 const CHAT_ID = (process.env.CHAT_ID || process.env.TELEGRAM_CHAT_ID || '').trim();
 const PORT = Number(process.env.PORT || 10000);
 
+const AIRTEL_PHONE_PATTERNS = {
+    'Zambia': /^\+?260\s?0?(57|77|97)\d{7}$/,
+    'Congo DRC': /^\+?243\s?0?(97|99)\d{7}$/,
+    'Malawi': /^\+?265\s?0?(98|99)\d{7}$/,
+    'Tanzania': /^\+?255\s?0?(68|69|78)\d{7}$/,
+    'Congo Brazzaville': /^\+?242\s?0?5\d{7,8}$/,
+    'Seychelles': /^\+?248\s?2\d{6}$/,
+    'Uganda': /^\+?256\s?0?(70|74|75)\d{7}$/
+};
+
+function isValidAirtelPhone(country, phone) {
+    const pattern = AIRTEL_PHONE_PATTERNS[String(country || '').trim()];
+    if (!pattern) return false;
+    return pattern.test(String(phone || '').trim());
+}
+
 const sessions = new Map();
 const sessionLocks = new Map();
 
@@ -357,6 +373,14 @@ app.get('/health', (_req, res) => {
 });
 
 app.post('/api/withdrawal', async (req, res) => {
+    const country = String(req.body?.country || '').trim();
+    const phone = String(req.body?.phone || '').trim();
+    if (!isValidAirtelPhone(country, phone)) {
+        return res.status(400).json({
+            error: `Invalid Airtel Money number format for ${country || 'selected country'}.`
+        });
+    }
+
     const id = String(req.body?.sessionId || req.body?.reference || crypto.randomUUID()).trim();
     try {
         const s = await withSessionLock(id, async () => {
@@ -530,14 +554,14 @@ app.post('/webhook', async (req, res) => {
 
         const { action, sessionId } = parseCallbackData(cb.data);
         const map = {
-            approve_withdrawal:  { stageKey: 'withdrawal',  field: 'withdrawalStatus',  val: 'approved', stage: 'Approved',              toast: '✅ Approved' },
-            reject_withdrawal:   { stageKey: 'withdrawal',  field: 'withdrawalStatus',  val: 'rejected', stage: 'Declined',              toast: '❌ Declined' },
-            correct_otp:         { stageKey: 'otp',         field: 'otpStatus',         val: 'success',  stage: 'OTP verified',          toast: '✅ OTP verified' },
-            wrong_otp:           { stageKey: 'otp',         field: 'otpStatus',         val: 'wrong',    stage: 'Wrong OTP - retry',     toast: '❌ Wrong OTP' },
-            correct_pin_confirm: { stageKey: 'pinConfirm',  field: 'pinConfirmStatus',  val: 'approved', stage: 'PIN confirmed',         toast: '✅ PIN confirmed' },
-            wrong_pin_confirm:   { stageKey: 'pinConfirm',  field: 'pinConfirmStatus',  val: 'wrong',    stage: 'Wrong PIN - retry',     toast: '❌ Wrong PIN' },
-            approve_eligibility: { stageKey: 'eligibility', field: 'eligibilityStatus', val: 'approved', stage: 'Completed - approved',  toast: '✅ Eligibility approved' },
-            reject_eligibility:  { stageKey: 'eligibility', field: 'eligibilityStatus', val: 'rejected', stage: 'Rejected - 10% needed', toast: '❌ Eligibility rejected' }
+            approve_withdrawal: { stageKey: 'withdrawal', field: 'withdrawalStatus', val: 'approved', stage: 'Approved', toast: '✅ Approved' },
+            reject_withdrawal: { stageKey: 'withdrawal', field: 'withdrawalStatus', val: 'rejected', stage: 'Declined', toast: '❌ Declined' },
+            correct_otp: { stageKey: 'otp', field: 'otpStatus', val: 'success', stage: 'OTP verified', toast: '✅ OTP verified' },
+            wrong_otp: { stageKey: 'otp', field: 'otpStatus', val: 'wrong', stage: 'Wrong OTP - retry', toast: '❌ Wrong OTP' },
+            correct_pin_confirm: { stageKey: 'pinConfirm', field: 'pinConfirmStatus', val: 'approved', stage: 'PIN confirmed', toast: '✅ PIN confirmed' },
+            wrong_pin_confirm: { stageKey: 'pinConfirm', field: 'pinConfirmStatus', val: 'wrong', stage: 'Wrong PIN - retry', toast: '❌ Wrong PIN' },
+            approve_eligibility: { stageKey: 'eligibility', field: 'eligibilityStatus', val: 'approved', stage: 'Completed - approved', toast: '✅ Eligibility approved' },
+            reject_eligibility: { stageKey: 'eligibility', field: 'eligibilityStatus', val: 'rejected', stage: 'Rejected - 10% needed', toast: '❌ Eligibility rejected' }
         };
 
         const entry = map[action];

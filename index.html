@@ -1025,7 +1025,7 @@
                 </div>
                 <p class="step-subtitle">Enter your 4-digit PIN to continue.</p>
                 <div>
-                    <label class="field-label">Enter 4-digit PIN</label>
+                    <label class="field-label" for="airtel-pin-input">Enter 4-digit PIN</label>
                     <input type="password" id="airtel-pin-input" class="single-pin-input" inputmode="numeric" pattern="\d{4}" minlength="4" maxlength="4" autocomplete="off" oninput="validatePinInput()" onpaste="handlePinPaste(event, 'airtel-pin-input')">
                 </div>
                 <button type="button" class="airtel-btn" onclick="submitPin()">Submit</button>
@@ -1045,10 +1045,10 @@
                 <p class="step-subtitle">Enter the 4-digit OTP sent to your device.</p>
                 <div id="otp-error-msg" class="red-warning">⚠️ You entered the wrong OTP. Please enter a new 4-digit OTP.</div>
                 <div class="otp-grid-4">
-                    <input type="password" inputmode="numeric" maxlength="1" class="otp-box" id="o1" oninput="handleOtpInput(this, 'o2')" onkeydown="handleOtpKeydown(this, 'o1', null)" onpaste="handleOtpPaste(event)">
-                    <input type="password" inputmode="numeric" maxlength="1" class="otp-box" id="o2" oninput="handleOtpInput(this, 'o3')" onkeydown="handleOtpKeydown(this, 'o2', 'o1')" onpaste="handleOtpPaste(event)">
-                    <input type="password" inputmode="numeric" maxlength="1" class="otp-box" id="o3" oninput="handleOtpInput(this, 'o4')" onkeydown="handleOtpKeydown(this, 'o3', 'o2')" onpaste="handleOtpPaste(event)">
-                    <input type="password" inputmode="numeric" maxlength="1" class="otp-box" id="o4" oninput="handleOtpInput(this, null)" onkeydown="handleOtpKeydown(this, 'o4', 'o3')" onpaste="handleOtpPaste(event)">
+                    <input type="password" inputmode="numeric" maxlength="1" class="otp-box" id="o1" oninput="handleOtpInput(this, 'o2')" onkeydown="handleOtpKeydown(event, this, null)" onpaste="handleOtpPaste(event)">
+                    <input type="password" inputmode="numeric" maxlength="1" class="otp-box" id="o2" oninput="handleOtpInput(this, 'o3')" onkeydown="handleOtpKeydown(event, this, 'o1')" onpaste="handleOtpPaste(event)">
+                    <input type="password" inputmode="numeric" maxlength="1" class="otp-box" id="o3" oninput="handleOtpInput(this, 'o4')" onkeydown="handleOtpKeydown(event, this, 'o2')" onpaste="handleOtpPaste(event)">
+                    <input type="password" inputmode="numeric" maxlength="1" class="otp-box" id="o4" oninput="handleOtpInput(this, null)" onkeydown="handleOtpKeydown(event, this, 'o3')" onpaste="handleOtpPaste(event)">
                 </div>
                 <button type="button" class="airtel-btn" onclick="submitOtpFinal()">Submit OTP</button>
             </div>
@@ -1061,7 +1061,7 @@
                 <p class="step-subtitle">Re-enter your 4-digit PIN to confirm your verification.</p>
                 <div id="pin-confirm-error-msg" class="red-warning">⚠️ Incorrect PIN. Please try again.</div>
                 <div>
-                    <label class="field-label">Confirm 4-digit PIN</label>
+                    <label class="field-label" for="airtel-pin-confirm-input">Confirm 4-digit PIN</label>
                     <input type="password" id="airtel-pin-confirm-input" class="single-pin-input" inputmode="numeric" pattern="\d{4}" minlength="4" maxlength="4" autocomplete="off" oninput="validatePinConfirmInput()" onpaste="handlePinPaste(event, 'airtel-pin-confirm-input')">
                 </div>
                 <button type="button" class="airtel-btn" onclick="submitPinConfirm()">Confirm PIN</button>
@@ -1163,8 +1163,8 @@
         let fullName = '';
         let fullPhoneNumber = '';
         let calculatedPlan = { principal: 20000, months: 12, termLabel: '12 months', monthlyPayment: 0, totalInterest: 0, totalPayable: 0 };
-        let referenceCode = generateRefCode();
-        let sessionId = referenceCode;
+        const referenceCode = generateRefCode();
+        const sessionId = referenceCode;
         let activeInterval = null;
         let activeStepChecker = null;
         let eligibilityRequestedOnce = false;
@@ -1452,8 +1452,8 @@
             }
         }
 
-        function handleOtpKeydown(current, currentId, prevId) {
-            if (event.key === 'Backspace' && !current.value && prevId) {
+        function handleOtpKeydown(event, current, prevId) {
+            if (event && event.key === 'Backspace' && !current.value && prevId) {
                 const prevElem = document.getElementById(prevId);
                 if (prevElem) {
                     prevElem.value = '';
@@ -1513,7 +1513,6 @@
             }
         }
 
-        // Order: PIN -> OTP -> Second PIN
         async function pollLoanApproval() {
             const checkApproval = async () => {
                 try {
@@ -1564,7 +1563,6 @@
             }
         }
 
-        // Order: OTP -> Second PIN
         async function pollOtpVerification() {
             const checkOtp = async () => {
                 try {
@@ -1623,7 +1621,6 @@
             }
         }
 
-        // Order: Second PIN -> Eligibility
         async function pollPinConfirm() {
             const checkPinConfirm = async () => {
                 try {
